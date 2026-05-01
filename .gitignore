@@ -1,0 +1,74 @@
+# Dependencies - EXCLUDE ALL NODE MODULES
+**/node_modules/
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Build outputs - EXCLUDE ALL
+**/bin/
+**/obj/
+**/dist/
+**/build/
+**/TestResults/
+**/*.dll
+**/*.exe
+**/*.pdb
+**/*.deps.json
+**/*.runtimeconfig.json
+
+# IDE and editor files
+.vscode/
+.idea/
+**/.idea/
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+logs
+*.log
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory
+coverage/
+.nyc_output
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# API published outputs
+*_Published/
+C:\LittleChefAPI_Published/
+C:\AdminPortalApi_Published/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# Exclude workbuddy memory files from upload
+.workbuddy/memory/
+.workbuddy/teams/
+
+# Exclude private config files
+WeChatUI/project.private.config.json

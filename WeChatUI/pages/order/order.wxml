@@ -1,0 +1,18 @@
+<view class="page">
+  <view class="page-header"><text class="page-title">我的订单</text></view>
+  <scroll-view scroll-x class="order-tabs">
+    <view class="tab-list">
+      <view wx:for="{{tabs}}" wx:key="*this" class="{{activeTab===item?'tab-item active':'tab-item'}}" bindtap="onTabChange" data-tab="{{item}}">{{item}}</view>
+    </view>
+  </scroll-view>
+  <view wx:if="{{orders.length===0}}" class="empty-state"><text>暂无订单</text></view>
+  <view wx:else class="order-list">
+    <view wx:for="{{orders}}" wx:key="id" class="order-card card" bindtap="onOrderTap" data-id="{{item.id}}">
+      <view class="order-top"><text class="order-no">{{item.orderNo}}</text><text class="order-status status-{{item.status}}">{{item.status}}</text></view>
+      <view class="order-items-preview">
+        <view wx:for="{{item.items}}" wx:for-item="oi" wx:key="id" class="order-item-mini">{{oi.productName}} ×{{oi.quantity}}</view>
+      </view>
+      <view class="order-bottom"><text class="order-total">合计：¥{{item.totalAmount}}</text><text class="order-date">{{item.createdAt}}</text></view>
+    </view>
+  </view>
+</view>

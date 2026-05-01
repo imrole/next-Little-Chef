@@ -1,0 +1,79 @@
+<!-- pages/index/index.wxml - 首页 -->
+<view class="page">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-icon">🔍</view>
+    <input placeholder="搜索商品" placeholder-class="placeholder" value="{{searchKeyword}}" bindinput="onInputSearch" bindconfirm="onSearch" />
+  </view>
+
+  <!-- 功能入口标签 -->
+  <view class="nav-tags">
+    <view class="tag tag-dark" bindtap="onFavTap">❤ 收藏</view>
+    <view class="tag" bindtap="onHistoryTap">⏱ 历史</view>
+    <view class="tag" bindtap="onFollowTap">👤 关注</view>
+    <view class="tag" bindtap="onMoreTap">⊞ 更多</view>
+  </view>
+
+  <!-- Banner 轮播 -->
+  <swiper class="banner" indicator-dots="{{true}}" autoplay="{{true}}" interval="3000" duration="500" bindchange="onBannerChange">
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <image src="{{item.image}}" mode="aspectFill" class="banner-img" />
+      <view class="banner-title">{{item.title}}</view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 分类圆形入口 -->
+  <view class="section-header">
+    <text class="section-title">分类</text>
+    <view class="section-more">查看全部 ›</view>
+  </view>
+  <scroll-view scroll-x class="category-scroll">
+    <view class="category-list">
+      <view wx:for="{{categories}}" wx:key="id" class="category-item" data-id="{{item.id}}" bindtap="onCategoryTap">
+        <view class="category-icon">{{item.icon}}</view>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 热销商品 -->
+  <view class="section-header">
+    <text class="section-title">热销推荐</text>
+    <view class="section-more">查看全部 ›</view>
+  </view>
+  <view class="product-grid">
+    <view wx:for="{{hotProducts}}" wx:key="id" class="product-card" data-id="{{item.id}}" bindtap="onProductTap">
+      <image src="{{item.imageUrl}}" mode="aspectFill" lazy-load />
+      <view class="product-info">
+        <view class="brand-label">{{item.category.name}}</view>
+        <view class="product-name">{{item.name}}</view>
+        <view class="product-desc">{{item.description || '新鲜直供 品质保证'}}</view>
+        <view class="product-price-row">
+          <text class="product-price">¥{{item.price}}</text>
+          <view class="add-btn" catchtap="onAddToCart" data-product="{{item}}">+</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最新上架 -->
+  <view class="section-header">
+    <text class="section-title">新品上架</text>
+  </view>
+  <view class="new-product-list">
+    <view wx:for="{{newProducts}}" wx:key="id" class="new-product-item" data-id="{{item.id}}" bindtap="onProductTap">
+      <image src="{{item.imageUrl}}" mode="aspectFill" class="new-product-img" lazy-load />
+      <view class="new-product-info">
+        <view class="brand-label">{{item.category.name}}</view>
+        <view class="product-name">{{item.name}}</view>
+        <view class="product-desc">{{item.description || '优选食材 新鲜美味'}}</view>
+        <view class="product-price-row">
+          <text class="product-price">¥{{item.price}}</text>
+          <view class="add-btn" catchtap="onAddToCart" data-product="{{item}}">+</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="safe-bottom" />
+</view>

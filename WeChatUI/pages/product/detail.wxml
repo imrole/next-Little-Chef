@@ -1,0 +1,24 @@
+<view class="page" wx:if="{{product}}">
+  <image src="{{product.imageUrl}}" mode="aspectFill" class="product-hero" />
+  <view class="detail-body">
+    <view class="brand-label">{{product.category && product.category.name}}</view>
+    <view class="product-title">{{product.name}}</view>
+    <view class="product-desc-full">{{product.description || '优质食材，新鲜直达，品质保证，让每一餐都充满美味。'}}</view>
+    <view class="price-section">
+      <text class="big-price">¥{{product.price}}</text>
+      <text class="sales-count">已售 {{product.salesCount}}</text>
+    </view>
+    <view class="qty-row">
+      <text>数量</text>
+      <view class="qty-control">
+        <view class="qty-btn" bindtap="onQtyChange" data-delta="-1">−</view>
+        <text class="qty-num">{{quantity}}</text>
+        <view class="qty-btn" bindtap="onQtyChange" data-delta="1">+</view>
+      </view>
+    </view>
+  </view>
+  <view class="bottom-bar">
+    <view class="cart-action" bindtap="onAddToCart">加入购物车</view>
+    <view class="buy-action" bindtap="onBuyNow">立即购买</view>
+  </view>
+</view>

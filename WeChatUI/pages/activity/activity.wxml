@@ -1,0 +1,46 @@
+<!-- pages/activity/activity.wxml - 活动页（对应 Figma Activity 地图界面） -->
+<view class="page">
+  <!-- 地图搜索 -->
+  <view class="map-search">
+    <view class="location-row">
+      <text class="location-text">📍 附近活动</text>
+      <view class="map-filter">
+        <text class="filter-btn">Filter ▾</text>
+        <text class="sort-btn">Sort ▾</text>
+        <text class="results-count">{{activities.length}} results</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 地图 -->
+  <map class="activity-map"
+    latitude="{{mapCenter.latitude}}"
+    longitude="{{mapCenter.longitude}}"
+    scale="13"
+    show-location>
+    <cover-view wx:for="{{activities}}" wx:key="id" class="map-marker">
+      <cover-view class="price-bubble">¥{{item.price}}</cover-view>
+    </cover-view>
+  </map>
+
+  <!-- 活动卡片列表 -->
+  <scroll-view scroll-x class="activity-scroll">
+    <view class="activity-list">
+      <view wx:for="{{activities}}" wx:key="id" class="activity-card card" bindtap="onActivityTap" data-id="{{item.id}}">
+        <image src="{{item.image}}" mode="aspectFill" class="activity-img" />
+        <view class="activity-info">
+          <view class="activity-name">{{item.name}}</view>
+          <view class="activity-meta">
+            <text class="star">★ {{item.rating}}</text>
+            <text class="reviews">({{item.reviews}} reviews)</text>
+            <text class="distance">📍 {{item.distance}}</text>
+          </view>
+          <view class="activity-price-row">
+            <text class="activity-price">¥{{item.price}}</text>
+            <button class="select-btn">Select</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

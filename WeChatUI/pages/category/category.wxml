@@ -1,0 +1,13 @@
+<view class="page" style="background:#f5f5f5;min-height:100vh;">
+  <view wx:if="{{loading}}" class="empty-state"><text>加载中...</text></view>
+  <view wx:elif="{{products.length===0}}" class="empty-state"><text>暂无商品</text></view>
+  <view wx:else class="product-grid">
+    <view wx:for="{{products}}" wx:key="id" class="product-card" data-id="{{item.id}}" bindtap="onProductTap">
+      <image src="{{item.imageUrl || '/assets/images/placeholder_300.png'}}" mode="aspectFill" lazy-load />
+      <view class="product-info">
+        <view class="product-name">{{item.name}}</view>
+        <view class="product-price-row"><text class="product-price">¥{{item.price}}</text><view class="add-btn" catchtap="onAddToCart" data-product="{{item}}">+</view></view>
+      </view>
+    </view>
+  </view>
+</view>

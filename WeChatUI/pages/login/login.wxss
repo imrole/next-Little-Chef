@@ -1,0 +1,5 @@
+.login-page { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; background: #fff; }
+.login-logo { font-size: 120rpx; margin-bottom: 30rpx; }
+.login-title { font-size: 60rpx; font-weight: 700; margin-bottom: 16rpx; }
+.login-sub { font-size: 28rpx; color: #999; margin-bottom: 80rpx; }
+.wx-login-btn { width: 60%; }

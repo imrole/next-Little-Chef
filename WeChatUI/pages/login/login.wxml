@@ -1,0 +1,8 @@
+<view class="page login-page">
+  <view class="login-logo">🍳</view>
+  <view class="login-title">小厨师</view>
+  <view class="login-sub">新鲜食材，一键到家</view>
+  <button class="btn-primary wx-login-btn" loading="{{loading}}" bindtap="onWxLogin">
+    微信一键登录
+  </button>
+</view>

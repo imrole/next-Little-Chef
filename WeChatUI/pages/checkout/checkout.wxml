@@ -1,0 +1,76 @@
+<!-- pages/checkout/checkout.wxml - 结算页 -->
+<view class="page">
+  <view class="back-btn" bindtap="onBack">‹</view>
+  <view class="page-title">Checkout</view>
+
+  <!-- 配送信息 -->
+  <view class="section-card">
+    <view class="field-row">
+      <text class="field-label">SHIPPING</text>
+      <input class="field-input" placeholder="Add shipping address" value="{{address}}" bindinput="onAddressInput" />
+      <text class="arrow">›</text>
+    </view>
+    <view class="divider" />
+    <view class="field-row">
+      <text class="field-label">DELIVERY</text>
+      <view class="field-value">
+        <text>Free</text>
+        <text class="sub-text">Standard | 3-4 days</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="divider" />
+    <view class="field-row">
+      <text class="field-label">PAYMENT</text>
+      <text class="field-value">微信支付</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="divider" />
+    <view class="field-row">
+      <text class="field-label">PROMOS</text>
+      <text class="field-placeholder">Apply promo code</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="items-header">
+    <text class="items-label">ITEMS</text>
+    <text class="desc-label">DESCRIPTION</text>
+    <text class="price-label">PRICE</text>
+  </view>
+  <view wx:for="{{items}}" wx:key="id" class="order-item">
+    <image src="{{item.imageUrl || '/assets/images/placeholder_120.png'}}" mode="aspectFill" class="order-item-img" />
+    <view class="order-item-info">
+      <text class="brand-label">{{item.category && item.category.name || 'Brand'}}</text>
+      <text class="product-name">{{item.name}}</text>
+      <text class="product-desc">{{item.description || 'Description'}}</text>
+      <text class="qty-label">Quantity: {{item.quantity}}</text>
+    </view>
+    <text class="order-item-price">¥{{item.price}}</text>
+  </view>
+
+  <!-- 费用汇总 -->
+  <view class="summary">
+    <view class="summary-row">
+      <text>Subtotal ({{items.length}})</text>
+      <text>¥{{subtotal}}</text>
+    </view>
+    <view class="summary-row">
+      <text>Shipping total</text>
+      <text>Free</text>
+    </view>
+    <view class="summary-row">
+      <text>Taxes</text>
+      <text>¥{{tax}}</text>
+    </view>
+    <view class="divider" style="margin: 20rpx 0;" />
+    <view class="summary-row total-row">
+      <text>Total</text>
+      <text>¥{{total}}</text>
+    </view>
+  </view>
+
+  <button class="btn-primary place-order-btn" loading="{{submitting}}" bindtap="onPlaceOrder">Place order</button>
+  <view class="safe-bottom" />
+</view>

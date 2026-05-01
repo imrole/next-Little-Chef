@@ -1,0 +1,20 @@
+<view class="page">
+  <view class="profile-header">
+    <view wx:if="{{isLoggedIn}}">
+      <image src="{{userInfo.avatarUrl || '/assets/images/avatar_default.png'}}" mode="aspectFill" class="avatar-big" />
+      <view class="user-name">{{userInfo.nickName || '用户'}}</view>
+    </view>
+    <view wx:else class="login-prompt" bindtap="onLogin">
+      <view class="avatar-placeholder">👤</view>
+      <text>点击登录</text>
+    </view>
+  </view>
+  <view class="menu-list">
+    <view class="menu-item card" bindtap="onOrders"><text>📦 我的订单</text><text>›</text></view>
+    <view class="menu-item card"><text>❤ 我的收藏</text><text>›</text></view>
+    <view class="menu-item card"><text>📍 收货地址</text><text>›</text></view>
+    <view class="menu-item card"><text>🎫 优惠券</text><text>›</text></view>
+    <view class="menu-item card"><text>⚙ 设置</text><text>›</text></view>
+    <view wx:if="{{isLoggedIn}}" class="menu-item card" bindtap="onLogout"><text style="color:#ff4444;">退出登录</text><text>›</text></view>
+  </view>
+</view>
